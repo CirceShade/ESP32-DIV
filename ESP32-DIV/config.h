@@ -85,6 +85,8 @@ namespace BleScan {
   void exit();
   // Background BLE scanner: runs periodically in its own task, caching results.
   void startBackgroundScanner();
+  /** Stop an in-flight background/foreground scan (coexist with BLE HID). */
+  void haltBackgroundScan();
   // Last known BLE device count from background/foreground scans.
   int  getLastCount();
 }
@@ -139,6 +141,7 @@ namespace SavedProfile {
 namespace subjammer {
   void subjammerSetup();
   void subjammerLoop();
+  void exit();
 }
 namespace SubBrute {
   void subBruteSetup();
@@ -148,11 +151,16 @@ namespace jammingdetector {
   void Setup();
   void Loop();
 }
+namespace freqscanner {
+  void Setup();
+  void Loop();
+}
 
 /* ───────────── WiFi namespaces ───────────── */
 namespace PacketMonitor {
   void ptmSetup();
   void ptmLoop();
+  void ptmTeardown();
 }
 namespace BeaconSpammer {
   void beaconSpamSetup();

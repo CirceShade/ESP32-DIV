@@ -727,6 +727,8 @@ static const uint8_t OBF_WB[]   = {75, 97, 110, 109, 122, 92, 109, 107, 96, 38, 
 #ifndef BATTERY_LOW_VOLT
 #define BATTERY_LOW_VOLT 3.40f
 #endif
+/* DIV v2 battery is read from IP5306 over I2C (see readBatteryVoltage in utils.cpp).
+ * V1 still uses BATTERY_ADC_PIN voltage divider. */
 
 /*──────────────────── Wi-Fi ────────────────────*/
 #ifndef WIFI_SCAN_ACTIVE_MS
@@ -791,6 +793,14 @@ enum class Theme : uint8_t { Dark = 0, Light = 1 };
 
 #ifndef NEOPIXEL_BRIGHT_MAX
 #define NEOPIXEL_BRIGHT_MAX 64
+#endif
+#if defined(BOARD_ESP32_DIV_V2)
+#ifndef NEOPIXEL_PIN
+#define NEOPIXEL_PIN 1
+#endif
+#ifndef NEOPIXEL_COUNT
+#define NEOPIXEL_COUNT 4
+#endif
 #endif
 #ifndef SETTINGS_PATH
 #define SETTINGS_PATH "/config/settings.json"
