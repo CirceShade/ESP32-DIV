@@ -2479,7 +2479,6 @@ static void subjammerToggleJam() {
   } else {
     Serial.println("Jamming stopped");
     ELECHOUSE_cc1101.setSidle();
-    digitalWrite(TX_PIN, LOW);
   }
   updateDisplay();
   lastDebounceTime = millis();
@@ -2513,7 +2512,6 @@ static void subjammerApplyFrequency() {
     ELECHOUSE_cc1101.SetTx();
   } else {
     ELECHOUSE_cc1101.setSidle();
-    digitalWrite(TX_PIN, LOW);
   }
 }
 
@@ -2746,7 +2744,6 @@ void runUI() {
                     } else {
                         Serial.println("Jamming stopped");
                         ELECHOUSE_cc1101.setSidle();
-                        digitalWrite(TX_PIN, LOW);
                     }
                     updateDisplay();
                     lastDebounceTime = millis();
@@ -2848,13 +2845,14 @@ void subjammerSetup() {
     subghzRedrawNavChrome();
 
     ELECHOUSE_cc1101.setSpiPin(CC1101_SCK, CC1101_MISO, CC1101_MOSI, CC1101_CS);
+    jammingRunning = false;
 
     if (!cc1101InitIfPresent("SubGHz Jammer")) return;
     ELECHOUSE_cc1101.setModulation(0);
     ELECHOUSE_cc1101.setRxBW(500.0);
     ELECHOUSE_cc1101.setPA(12);
     ELECHOUSE_cc1101.setMHZ(targetFrequency);
-    ELECHOUSE_cc1101.SetTx();
+    ELECHOUSE_cc1101.setSidle();
 
     randomSeed(analogRead(0));
 
@@ -2932,7 +2930,6 @@ void subjammerLoop() {
         if (continuousMode) {
             ELECHOUSE_cc1101.SpiWriteReg(CC1101_TXFIFO, 0xFF);
             ELECHOUSE_cc1101.SpiStrobe(CC1101_STX);
-            digitalWrite(TX_PIN, HIGH);
         } else {
             for (int i = 0; i < 10; i++) {
                 uint32_t noise = random(16777216);
@@ -2946,17 +2943,10 @@ void subjammerLoop() {
       }
   }
 
-/* Stop transmitting when the feature is left.
- *
- * jammingRunning is only ever cleared by subjammerToggleJam(), so backing
- * out of the jammer while it is running leaves the flag set, the CC1101 in
- * TX, and in continuousMode TX_PIN HIGH. Nothing on screen says so.
- *
- * Same three lines the stop button already runs. */
+/* Stop transmitting when the feature is left. */
 void exit() {
   jammingRunning = false;
   ELECHOUSE_cc1101.setSidle();
-  digitalWrite(TX_PIN, LOW);
 }
 
 }
