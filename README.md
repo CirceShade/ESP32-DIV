@@ -260,7 +260,7 @@ All external dependencies must be installed either through the Arduino Library M
 | Library Name | Author / Repository | Tested Version | Purpose / Notes |
 |---|---|---|---|
 | **TFT_eSPI** | Bodmer | `^2.5.43` | UI rendering. Requires copying corresponding `User_Setup.h` from `Libraries/` |
-| **SmartRC-CC1101-Driver-Lib** | LSatan / SmartRC | Bundled | Sub-GHz radio control (use bundled `.zip` in `Libraries/`); CC1101 SPI/GDO waits are bounded to prevent an unresponsive device |
+| **SmartRC-CC1101-Driver-Lib** | LSatan / SmartRC | Bundled | Sub-GHz radio control (use bundled `.zip` in `Libraries/`) |
 | **RF24** | TMRh20 / nRF24 | `^1.4.11` | 2.4 GHz nRF24L01+ transceiver management |
 | **PCF8574 library** | **Renzo Mischianti** (`xreef`) | `^2.4.0` | **Important:** Do *not* install Rob Tillaart's PCF8574; API is incompatible |
 | **NimBLE-Arduino** | h2zero | `^1.4.3` | Lightweight BLE stack for sniffer, spoofing, and ducky |
