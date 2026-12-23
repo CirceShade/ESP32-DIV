@@ -2341,6 +2341,9 @@ void saveSetup() {
     subghzRedrawNavChrome();
     uiDrawn = false;
 
+    pauseBackgroundRadioTasks();
+    holdSdInactiveOnSharedSpi();
+    reclaimSharedSpiBus();
     if (!cc1101InitIfPresent("Saved Profile")) return;
     ELECHOUSE_cc1101.setCCMode(0);
     ELECHOUSE_cc1101.setModulation(2);
@@ -2844,6 +2847,9 @@ void subjammerSetup() {
     drawStatusBar(readBatteryVoltage(), true);
     subghzRedrawNavChrome();
 
+    pauseBackgroundRadioTasks();
+    holdSdInactiveOnSharedSpi();
+    reclaimSharedSpiBus();
     ELECHOUSE_cc1101.setSpiPin(CC1101_SCK, CC1101_MISO, CC1101_MOSI, CC1101_CS);
     jammingRunning = false;
 
@@ -2947,6 +2953,7 @@ void subjammerLoop() {
 void exit() {
   jammingRunning = false;
   ELECHOUSE_cc1101.setSidle();
+  restoreSdAfterSharedSpi();
 }
 
 }
@@ -3693,6 +3700,7 @@ void subBruteSetup() {
   drawStatusBar(readBatteryVoltage(), true);
   subghzRedrawNavChrome();
 
+  pauseBackgroundRadioTasks();
   holdSdInactiveOnSharedSpi();
   reclaimSharedSpiBus();
 
